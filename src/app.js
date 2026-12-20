@@ -915,6 +915,7 @@
     const lib = $('#library');
     if (!lib || lib.hidden) return;
     const fsOk = L().supported();
+    renderOpenBar();
     $('#libFolderName').textContent = S.lib.dir ? S.lib.dir.name : S.lib.pending ? S.lib.pending.name + ' (click to allow access)' : '';
     $('#libPick').textContent = S.lib.pending ? 'Allow access' : S.lib.dir ? 'Change folder' : 'Choose folder';
     $('#libPick').disabled = !fsOk;
@@ -1055,16 +1056,32 @@
   function renderSourceBar() {
     const bar = $('#sourceBar');
     if (!S.scene) { bar.replaceChildren(); return; }
-    const [tag, text] = sourceText();
     bar.className = 'sourcebar src-' + ((S.source && S.source.kind) || 'file');
-    bar.replaceChildren(...[
+    bar.replaceChildren(...sourceBarItems());
+  }
+  /* In the Library: the scene that is open in the editor, with a way back to it. */
+  function renderOpenBar() {
+    const bar = $('#libOpen');
+    if (!bar) return;
+    bar.hidden = !S.scene;
+    if (!S.scene) { bar.replaceChildren(); return; }
+    bar.className = 'sourcebar libopen src-' + ((S.source && S.source.kind) || 'file');
+    bar.replaceChildren(
+      el('span', { class: 'muted' }, 'Open in the editor:'),
+      ...sourceBarItems(),
+      el('span', { class: 'grow' }),
+      el('button', { class: 'btn primary', type: 'button', onclick: () => showView('editor') }, 'Back to editor'));
+  }
+  function sourceBarItems() {
+    const [tag, text] = sourceText();
+    return [
       el('i', { class: 'libcolor', style: { background: M.colorCss(S.scene.color) } }),
       el('span', { class: 'srctag' }, tag),
       el('b', { class: 'srctitle' }, S.scene.title || '(untitled)'),
       el('span', { class: 'muted' }, text),
       S.dirty ? el('span', { class: 'badge warn' }, 'unsaved changes') : null,
       S.source && S.source.scriptMissing ? el('span', { class: 'badge warn', title: 'The script cannot be read from the E16 yet' }, 'script not loaded') : null,
-    ].filter(Boolean));
+    ].filter(Boolean);
   }
 
   // Icon buttons carry their label as tooltip and accessible name
