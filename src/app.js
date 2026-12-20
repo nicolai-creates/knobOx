@@ -726,6 +726,16 @@
     S.page = 0;
     loadText(await L().read(f.handle), f.name, null, false, f.handle);
   }
+  /* New scene: the factory-empty scene of an unused E16 slot, under a name the user enters. */
+  async function newScene() {
+    if (!(await confirmDiscard())) return;
+    const name = await askText('Name of the new scene (up to 7 characters):', 'New');
+    if (name === null) return;
+    const scene = X().emptyScene(1);
+    scene.title = name.trim().slice(0, 7) || 'New';
+    S.page = 0; S.tab = 'pages';
+    loadText(JSON.stringify(scene), L().fileNameFor(scene.title), null, true, null, { kind: 'new' });
+  }
   function downloadText(name, text) {
     const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
     document.body.append(a); a.click(); a.remove();
@@ -1039,6 +1049,7 @@
     if (src.kind === 'device') return ['E16', 'slot ' + src.slot + ' on the E16' + (src.savedTo ? ' · copy saved as ' + src.savedTo : '')];
     if (src.kind === 'folder') return ['Folder', S.fileName + ' in ' + (S.lib.dir ? S.lib.dir.name : 'the scene folder')];
     if (src.kind === 'session') return ['Restored', S.fileName + ' (from the last session)'];
+    if (src.kind === 'new') return ['New', S.fileName + ' (not saved yet; saving uses the scene folder, without one it downloads the file)'];
     return ['File', S.fileName + ' (opened from disk; saving downloads a copy or uses the scene folder)'];
   }
   function renderSourceBar() {
@@ -2286,6 +2297,7 @@
     $('#fileInput').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (f && await confirmDiscard()) openFile(f); });
     $('#btnLibrary').addEventListener('click', () => showView(S.view === 'library' ? 'editor' : 'library'));
     $('#libPick').addEventListener('click', pickFolder);
+    $('#libNew').addEventListener('click', newScene);
     $('#libRefresh').addEventListener('click', refreshFolder);
     $('#libConnect').addEventListener('click', listSlots);
     $('#btnSaveLocal').addEventListener('click', saveLocal);

@@ -50,6 +50,7 @@
 <ul>
   <li><b>Choose folder</b> once. The browser remembers it. After a browser restart it asks once for access again (one click). If it offers "Allow on every visit", choose that.</li>
   <li>If the folder has a <code>Scenes</code> subfolder (like the OXI App's storage folder), that subfolder is used. So you can point knobOx at the same folder as the OXI App.</li>
+  <li><b>New scene</b> creates an empty scene, as in an unused E16 slot (pages "P. 1" to "P.12", page n on MIDI channel n). Enter a name (up to 7 characters); <kbd>Ctrl</kbd>+<kbd>S</kbd> saves it into the folder as <code>&lt;name&gt;.oxie16</code>, without a folder it is downloaded.</li>
   <li>Each file has three buttons: <b>open</b> (pencil), <b>clone</b> (copies the file under a new name, <code>&lt;name&gt;_clone</code> by default) and <b>delete</b> (trash). Deleting is permanent, there is no trash bin.</li>
 </ul>
 <h3>On device</h3>

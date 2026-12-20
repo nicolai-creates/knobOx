@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- "New scene" in the Library (On computer): creates an empty scene (as in an unused E16 slot) under a name you enter.
 - Save to computer: when the scene was renamed, knobOx offers to rename its file in the scene folder to match (or keep the file name; asked once per name).
 
 ### Fixed
