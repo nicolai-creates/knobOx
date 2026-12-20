@@ -2324,7 +2324,12 @@
       const k = e.key.toLowerCase();
       if (k === 'z' && !inField) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
       else if (k === 'y' && !inField) { e.preventDefault(); redo(); }
-      else if (k === 's') { e.preventDefault(); e.shiftKey ? saveAs() : saveLocal(); }
+      else if (k === 's') {
+        e.preventDefault();
+        // Fields commit on "change", which fires on blur: commit the field being edited before saving.
+        if (inField) document.activeElement.blur();
+        e.shiftKey ? saveAs() : saveLocal();
+      }
       else if (S.tab === 'pages' && !inField) {
         if (k === 'c') { e.preventDefault(); copySel(); }
         else if (k === 'v') { e.preventDefault(); pasteSel(); }

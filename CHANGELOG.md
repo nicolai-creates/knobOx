@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Transfers failed while a script on the E16 was printing with its Lua output switched on (e.g. by the OXI App's Lua Debug page): the printed line was taken as the device's reply ("Not an E16 data message"). These messages are now skipped. Format in `docs/PROTOCOL.md`, "Lua debug output".
+- Ctrl+S while typing in a field saved the scene without the value being typed (fields take their value when they lose focus). Ctrl+S now takes the value first.
 
 ## [1.3.3] - 2026-12-09
 
