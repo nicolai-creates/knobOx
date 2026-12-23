@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Reading a scene from the E16 (open or save to the folder) loads its script from the `Scripts` folder next to `Scenes` (the OXI App's layout) when a file with the script name exists (`.e16script`, `.e16script.txt`, `.lua`).
 - Library, On computer: when the chosen folder has a `Scripts` subfolder (the OXI App's layout), its scripts are listed below the scenes with their upload size. A script can be viewed, loaded into the open scene, dragged onto a scene file to put it into that file, or deleted.
 - Lua console (button in the top bar): a panel at the bottom that shows what the scripts on the E16 print, with timestamps; clear, copy and save as a text file. It switches the E16's Lua output on while open and off when closed (`docs/PROTOCOL.md`, "Lua debug output").
+- Library: each scene shows its icon in front of its name, on computer and on the device (from the data the lists already read, no extra transfer). The bar showing the open scene (editor and Library) shows it too. The icon follows the light or dark theme.
 
 ## [1.3.4] - 2026-12-20
 
